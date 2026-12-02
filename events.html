@@ -47,7 +47,38 @@ button:disabled{opacity:.55;cursor:wait;}
 #msg.ok{display:block;background:rgba(232,200,140,.12);border:1px solid rgba(232,200,140,.45);color:var(--moon);}
 #msg.err{display:block;background:rgba(255,120,120,.08);border:1px solid rgba(255,120,120,.4);color:#f0c8c0;}
 footer{max-width:1080px;margin:0 auto;padding:40px 22px 60px;border-top:1px solid rgba(232,200,140,.14);font-size:14px;color:var(--slate);}
-@media(max-width:640px){header.hero h1{font-size:36px;}.card{padding:28px 22px;}}
+h2.list{font-size:28px;font-weight:normal;color:var(--gold);margin:44px 0 6px;}
+.events{display:grid;gap:22px;margin-top:18px;max-width:860px;}
+.event{display:flex;gap:26px;background:var(--panel);border:1px solid rgba(232,200,140,.28);box-shadow:0 18px 50px rgba(0,0,0,.35);padding:28px 30px;}
+.event .date{flex:none;width:72px;text-align:center;border:1px solid rgba(232,200,140,.4);padding:10px 0 8px;height:max-content;}
+.event .date .mon{display:block;font-family:Avenir,'Segoe UI',system-ui,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--slate);}
+.event .date .day{display:block;font-size:32px;color:var(--gold);line-height:1.1;}
+.event .body{flex:1;min-width:0;}
+.event h3{font-size:24px;font-weight:normal;color:var(--moon);line-height:1.25;margin:4px 0 10px;}
+.event .meta{list-style:none;font-size:15.5px;color:var(--body);margin-bottom:12px;}
+.event .meta li{padding-left:16px;position:relative;}
+.event .meta li::before{content:'';position:absolute;left:0;top:.75em;width:6px;height:1px;background:var(--gold-dim);}
+.event p{font-size:16px;}
+.actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:8px;}
+.actions button.primary{width:auto;margin:0;padding:12px 22px;}
+.actions a.secondary{font-family:Avenir,'Segoe UI',system-ui,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;}
+.tag{display:inline-block;font-family:Avenir,'Segoe UI',system-ui,sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ember);border:1px solid var(--ember);padding:5px 10px;}
+form.rsvp{border-top:1px solid rgba(232,200,140,.2);margin-top:24px;padding-top:20px;}
+form.rsvp h3{font-size:21px;color:var(--gold);margin:0 0 6px;}
+form.rsvp .lede{font-size:15px;color:var(--slate);margin-bottom:6px;}
+form.rsvp .hint{font-size:14px;color:var(--slate);font-style:italic;margin:-2px 0 6px;}
+input[type=tel],textarea{width:100%;background:var(--ink);border:1px solid rgba(232,200,140,.3);color:var(--moon);font-family:Georgia,serif;font-size:16px;padding:11px 13px;border-radius:2px;}
+textarea{resize:vertical;line-height:1.55;}
+input[type=tel]:focus,textarea:focus{outline:none;border-color:var(--gold);}
+label.plain{text-transform:none;letter-spacing:0;font-family:Georgia,serif;margin-top:22px;}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;}
+.msg{display:none;margin-top:22px;padding:14px 18px;border-radius:2px;font-size:15.5px;}
+.msg.ok{display:block;background:rgba(232,200,140,.12);border:1px solid rgba(232,200,140,.45);color:var(--moon);}
+.msg.err{display:block;background:rgba(255,120,120,.08);border:1px solid rgba(255,120,120,.4);color:#f0c8c0;}
+#past ul{list-style:none;margin-top:12px;font-size:15.5px;color:var(--slate);}
+#past li{padding:6px 0;border-bottom:1px solid rgba(232,200,140,.1);max-width:760px;}
+[hidden]{display:none !important;}
+@media(max-width:640px){header.hero h1{font-size:36px;}.card{padding:28px 22px;}.event{flex-direction:column;gap:14px;padding:24px 20px;}.event .date{width:auto;display:flex;gap:10px;align-items:baseline;padding:6px 12px;width:max-content;}.event .date .day{font-size:22px;}}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18462269872"></script>
@@ -62,7 +93,7 @@ footer{max-width:1080px;margin:0 auto;padding:40px 22px 60px;border-top:1px soli
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://modernfourthway.org/events.html">
 <meta property="og:title" content="Events — The Modern Fourth Way">
-<meta property="og:description" content="Talks, workshops, and groups with Jeremy Simon, author of The Modern Fourth Way.">
+<meta property="og:description" content="In-person gatherings around the ideas and practices of The Modern Fourth Way, starting in northern Illinois.">
 <meta property="og:image" content="https://modernfourthway.org/og-image.png">
 <meta property="og:site_name" content="Modern Fourth Way">
 <meta name="twitter:card" content="summary_large_image">
@@ -89,11 +120,14 @@ footer{max-width:1080px;margin:0 auto;padding:40px 22px 60px;border-top:1px soli
 <section>
 <p>In-person gatherings are being planned now: evenings and workshops for coming together around the ideas and practices of <em>The Modern Fourth Way</em> — to learn, ask questions, compare notes from the practices, and explore the teachings more deeply than a book can take you alone.</p>
 <p>The first events will be held in <strong style="color:var(--moon);font-weight:normal;">northern Illinois</strong>. From there, gatherings will expand to other regions based on where interest gathers — which is exactly what the form below measures.</p>
-<div class="notice">Nothing is on the calendar yet. Register below, and when the first gathering is scheduled, you&rsquo;ll be the first to know.</div>
+<div class="notice" id="emptyNotice">Nothing is on the calendar yet. Register below, and when the first gathering is scheduled, you&rsquo;ll be the first to know.</div>
+
+<h2 class="list" id="upcomingTitle" hidden>Upcoming gatherings</h2>
+<div class="events" id="upcoming"></div>
 
 <div class="card">
-<h2>Register your interest</h2>
-<div class="lede">A minute of your time; no commitment implied.</div>
+<h2 id="interestTitle">Register your interest</h2>
+<div class="lede" id="interestLede">A minute of your time; no commitment implied.</div>
 <form id="regForm" novalidate>
 <label for="fname">Name</label>
 <input type="text" id="fname" autocomplete="name" required>
@@ -113,7 +147,15 @@ footer{max-width:1080px;margin:0 auto;padding:40px 22px 60px;border-top:1px soli
 <div class="fine">Your information is used only to tell you about Modern Fourth Way events — nothing else, no sharing, and you can unsubscribe anytime.</div>
 </form>
 </div>
+
+<div id="past" hidden>
+<h2 class="list">Past gatherings</h2>
+<ul></ul>
+</div>
 </section>
+
+<script src="js/events-data.js"></script>
+<script src="js/events.js"></script>
 
 <footer>&copy; 2026 Modern Fourth Way Publishing &middot; <a href="index.html">Home</a></footer>
 
